@@ -2,12 +2,22 @@
 
 ### مرکز تست، مدیریت ارتباطات و اپراتور هوشمند نواتل
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge&logo=django&logoColor=white](https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge\&logo=django\&logoColor=white)" alt="Django">   \<img src="[https://img.shields.io/badge/DRF-3.16-red?style=for-the-badge](https://img.shields.io/badge/DRF-3.16-red?style=for-the-badge)" alt="DRF">   \<img src="[https://img.shields.io/badge/WebSocket-Realtime-4B8BBE?style=for-the-badge](https://img.shields.io/badge/WebSocket-Realtime-4B8BBE?style=for-the-badge)" alt="WebSocket">   \<img src="[https://img.shields.io/badge/Ollama-Local_AI-black?style=for-the-badge](https://img.shields.io/badge/Ollama-Local_AI-black?style=for-the-badge)" alt="Ollama">   \<img src="[https://img.shields.io/badge/Persian-AI-green?style=for-the-badge](https://img.shields.io/badge/Persian-AI-green?style=for-the-badge)" alt="Persian AI"> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django">
+  <img src="https://img.shields.io/badge/DRF-3.16-red?style=for-the-badge" alt="DRF">
+  <img src="https://img.shields.io/badge/Channels-4.x-4B8BBE?style=for-the-badge" alt="Channels">
+  <img src="https://img.shields.io/badge/Ollama-Local_AI-black?style=for-the-badge" alt="Ollama">
+  <img src="https://img.shields.io/badge/AI-Persian-green?style=for-the-badge" alt="Persian AI">
+</p>
 
-\<p align="center">   \<b>A Django-based platform for Navatel telephony integration, real-time call monitoring, WebRTC softphone, and AI-powered Persian voice assistance.\</b>   \<br>   یک پلتفرم مبتنی بر Django برای یکپارچه‌سازی سرویس‌های تلفنی نواتل، مانیتورینگ لحظه‌ای تماس‌ها، تلفن تحت وب WebRTC و اپراتور هوشمند صوتی فارسی. \</p>
+<p align="center">
+  <b>A Django-based platform for Navatel telephony integration, real-time call monitoring, WebRTC softphone, and AI-powered Persian voice assistance.</b>
+  <br>
+  یک پلتفرم مبتنی بر Django برای یکپارچه‌سازی سرویس‌های تلفنی نواتل، مانیتورینگ لحظه‌ای تماس‌ها، تلفن تحت وب WebRTC و اپراتور هوشمند صوتی فارسی.
+</p>
 
 ---
-
 
 ## 📑 Table of Contents | فهرست مطالب
 
@@ -15,11 +25,10 @@
 - [🇬🇧 About the Project](#-about-the-project)
 - [✨ امکانات و قابلیت‌ها](#-امکانات-و-قابلیت‌ها)
 - [🧠 معماری هوش مصنوعی](#-معماری-هوش-مصنوعی)
-- [🛠️ تکنولوژی‌های استفاده‌شده](#️-تکنولوژی‌های-استفادهشده)
+- [🛠️ تکنولوژی‌ها](#️-تکنولوژی‌های-استفادهشده)
 - [📁 ساختار پروژه](#-ساختار-پروژه)
 - [🚀 نصب و راه‌اندازی](#-نصب-و-راهاندازی)
-- [🌐 مسیرها و APIها](#-مسیرها-و-apiها)
-- [🔌 نمونه درخواست API](#-نمونه-درخواست-api)
+- [🌐 API و مسیرها](#-مسیرها-و-apiها)
 - [🔐 ملاحظات امنیتی](#-ملاحظات-امنیتی)
 - [🗺️ وضعیت توسعه](#️-وضعیت-توسعه)
 - [🤝 مشارکت](#-مشارکت)
@@ -33,7 +42,7 @@
 
 این پروژه با استفاده از Django و Django Channels توسعه داده شده و بستری برای دریافت رویدادهای تلفنی، نمایش اطلاعات تماس به‌صورت لحظه‌ای، مدیریت بانک دانش و توسعه قابلیت‌های اپراتور هوشمند صوتی فراهم می‌کند.
 
-هدف اصلی پروژه، ایجاد یک مرکز یکپارچه برای مدیریت ارتباطات تلفنی و فراهم کردن زیرساخت لازم برای توسعه سرویس‌های هوشمند مبتنی بر هوش مصنوعی است.
+هدف اصلی پروژه ایجاد یک مرکز یکپارچه برای مدیریت ارتباطات تلفنی و فراهم کردن زیرساخت لازم برای توسعه سرویس‌های هوشمند مبتنی بر هوش مصنوعی است.
 
 ## 🇬🇧 About the Project
 
@@ -41,13 +50,13 @@
 
 Built with Django and Django Channels, it provides webhook event handling, real-time call monitoring, knowledge base management, and AI voice assistant components.
 
-The main goal is to create a unified environment for telephony integration and the development of intelligent voice-based services.
+The goal is to create a unified environment for telephony integration and the development of intelligent voice-based services.
 
 ---
 
 ## ✨ امکانات و قابلیت‌ها | Features
 
-### 1. 🤖 AI Voice | اپراتور هوشمند صوتی
+### 🤖 AI Voice | اپراتور هوشمند صوتی
 
 - مدیریت و تنظیمات اپراتور هوشمند
 - اتصال به مدل‌های زبانی محلی از طریق Ollama
@@ -65,7 +74,7 @@ The main goal is to create a unified environment for telephony integration and t
 - Speech-to-Text (STT).
 - Text-to-Speech (TTS).
 
-### 2. 📡 Webhook JSON Monitor | مانیتورینگ وب‌هوک
+### 📡 Webhook JSON Monitor | مانیتورینگ وب‌هوک
 
 - دریافت رویدادهای ارسالی از Navatel
 - نمایش مستقیم اطلاعات JSON دریافتی
@@ -79,7 +88,7 @@ The main goal is to create a unified environment for telephony integration and t
 - Monitor webhook data structures.
 - Support Call, Answer, and EndCall events.
 
-### 3. 🔴 Live Call Popup | نمایش لحظه‌ای تماس
+### 🔴 Live Call Popup | نمایش لحظه‌ای تماس
 
 - دریافت رویداد تماس از طریق WebSocket
 - نمایش اطلاعات تماس به‌صورت Popup
@@ -93,7 +102,7 @@ The main goal is to create a unified environment for telephony integration and t
 - Event broadcasting to connected clients.
 - Live interface updates.
 
-### 4. 📚 Knowledge Base | مدیریت بانک دانش
+### 📚 Knowledge Base | مدیریت بانک دانش
 
 - ثبت اطلاعات و محتوای جدید
 - ویرایش و حذف اطلاعات
@@ -107,7 +116,7 @@ The main goal is to create a unified environment for telephony integration and t
 - Search the knowledge base.
 - Provide relevant context to the AI assistant.
 
-### 5. ☎ WebRTC Softphone | تلفن تحت وب
+### ☎ WebRTC Softphone | تلفن تحت وب
 
 - رابط کاربری تلفن نرم‌افزاری تحت وب
 - فراهم کردن محیط تست تماس از مرورگر
@@ -128,72 +137,72 @@ The main goal is to create a unified environment for telephony integration and t
 The speech processing and AI components are designed around a voice conversation pipeline.
 
 ```text
-        Incoming Audio
-               |
-               v
-       Speech-to-Text
-       Faster-Whisper
-               |
-               v
+          Incoming Audio
+                |
+                v
+        Speech-to-Text
+        Faster-Whisper
+                |
+                v
        AI Voice Assistant
-               |
-        +------+------+
-        |             |
-        v             v
-   Knowledge Base   Conversation
-        |             History
-        +------+------+
-               |
-               v
-          Ollama LLM
-          Qwen 2.5
-               |
-               v
-       Persian Response
-               |
-               v
+                |
+         +------+------+
+         |             |
+         v             v
+    Knowledge Base  Conversation
+         |            History
+         +------+------+
+                |
+                v
+           Ollama LLM
+            Qwen 2.5
+                |
+                v
+        Persian Response
+                |
+                v
          Text-to-Speech
          Piper / Persian
-               |
-               v
-           WAV Output
+                |
+                v
+            WAV Output
 ```
 
 ### مدل‌های هوش مصنوعی | AI Models
 
-| Model        | Description                                 |
-| ------------ | ------------------------------------------- |
-| `qwen2.5:3b` | مدل پیش‌فرض / Default model                 |
-| `qwen2.5:7b` | مدل جایگزین / Alternative model             |
-| `small`      | مدل پیش‌فرض تشخیص گفتار / Whisper STT model |
+| Model | Description |
+|---|---|
+| `qwen2.5:3b` | مدل پیش‌فرض / Default LLM |
+| `qwen2.5:7b` | مدل جایگزین / Alternative LLM |
+| `small` | مدل تشخیص گفتار / Whisper STT Model |
 
 مدل‌های زبانی از طریق Ollama اجرا می‌شوند و پردازش گفتار با Faster-Whisper انجام می‌شود.
 
-Language models are executed locally through Ollama, while speech recognition is powered by Faster-Whisper.
+Language models run locally through Ollama, while speech recognition is powered by Faster-Whisper.
 
-> توجه: اجزای STT، AI و TTS پیاده‌سازی شده‌اند؛ اما اتصال کامل و خودکار این چرخه به صدای زنده تماس SIP نیازمند تکمیل و تست یکپارچه‌سازی است.
+> **توجه:** اجزای STT، AI و TTS پیاده‌سازی شده‌اند؛ اما اتصال کامل و خودکار این چرخه به صدای زنده تماس SIP نیازمند تکمیل و تست یکپارچه‌سازی است.
 
-> Note: STT, AI, and TTS components are implemented, but the complete integration of this pipeline with live SIP call audio still requires further development and validation.
+> **Note:** STT, AI, and TTS components are implemented, but the complete integration of this pipeline with live SIP call audio still requires further development and validation.
 
 ---
 
 ## 🛠️ تکنولوژی‌های استفاده‌شده | Tech Stack
 
-| Technology            | Purpose                 | کاربرد                   |
-| --------------------- | ----------------------- | ------------------------ |
-| Python 3.13           | Backend Runtime         | زبان برنامه‌نویسی        |
-| Django 5.2            | Web Framework           | فریم‌ورک اصلی            |
-| Django REST Framework | REST APIs               | توسعه API                |
-| Django Channels       | Real-time Communication | ارتباط لحظه‌ای           |
-| Daphne                | ASGI Server             | سرور ASGI                |
-| SQLite                | Database                | پایگاه داده              |
-| Ollama                | Local AI Runtime        | اجرای هوش مصنوعی محلی    |
-| Qwen 2.5              | Language Model          | مدل زبانی                |
-| Faster-Whisper        | Speech Recognition      | تشخیص گفتار              |
-| Piper TTS             | Speech Synthesis        | تولید گفتار              |
-| Persian Speech        | Persian TTS Integration | یکپارچه‌سازی گفتار فارسی |
-| ONNX Runtime          | Model Inference         | اجرای مدل‌ها             |
-| Cryptography          | Encryption              | رمزنگاری                 |
+| Technology | Purpose | کاربرد |
+|---|---|---|
+| Python 3.13 | Backend Runtime | زبان برنامه‌نویسی |
+| Django 5.2 | Web Framework | فریم‌ورک اصلی |
+| Django REST Framework | REST APIs | توسعه API |
+| Django Channels | Real-time Communication | ارتباط لحظه‌ای |
+| Daphne | ASGI Server | سرور ASGI |
+| SQLite | Database | پایگاه داده |
+| Ollama | Local AI Runtime | اجرای هوش مصنوعی محلی |
+| Qwen 2.5 | Language Model | مدل زبانی |
+| Faster-Whisper | Speech Recognition | تشخیص گفتار |
+| Piper TTS | Speech Synthesis | تولید گفتار |
+| Persian Speech | Persian TTS Integration | یکپارچه‌سازی گفتار فارسی |
+| ONNX Runtime | Model Inference | اجرای مدل‌ها |
+| Cryptography | Encryption | رمزنگاری |
 
 ---
 
@@ -242,7 +251,6 @@ Navatel/
 │   └── requirements.txt
 │
 ├── ai_knowledge.json
-├── db.sqlite3
 ├── manage.py
 └── requirements.txt
 ```
@@ -271,7 +279,7 @@ Navatel/
 - Git
 - Ollama
 - مدل زبانی Qwen 2.5
-- فضای ذخیره‌سازی و منابع سخت‌افزاری متناسب با مدل‌های AI
+- منابع سخت‌افزاری متناسب با مدل‌های AI
 
 ### 1. دریافت پروژه | Clone Repository
 
@@ -333,7 +341,7 @@ ollama list
 
 Configure secret values using environment variables instead of committing credentials to the repository.
 
-موارد موردنیاز شامل:
+موارد موردنیاز:
 
 - Django Secret Key
 - Navatel API Key
@@ -373,32 +381,32 @@ daphne -b 127.0.0.1 -p 8000 Navatel.asgi:application
 
 ### صفحات وب | Web Interfaces
 
-| URL              | Description        | توضیحات            |
-| ---------------- | ------------------ | ------------------ |
-| `/`              | Main Dashboard     | داشبورد اصلی       |
-| `/json/`         | JSON Monitor       | مانیتورینگ JSON    |
-| `/popup/`        | Call Popup         | نمایش Popup تماس   |
-| `/softphone/`    | WebRTC Softphone   | تلفن تحت وب        |
-| `/ai/`           | AI Voice Dashboard | داشبورد هوش مصنوعی |
-| `/ai/knowledge/` | Knowledge Panel    | مدیریت بانک دانش   |
-| `/admin/`        | Django Admin       | مدیریت Django      |
+| URL | Description | توضیحات |
+|---|---|---|
+| `/` | Main Dashboard | داشبورد اصلی |
+| `/json/` | JSON Monitor | مانیتورینگ JSON |
+| `/popup/` | Call Popup | نمایش Popup تماس |
+| `/softphone/` | WebRTC Softphone | تلفن تحت وب |
+| `/ai/` | AI Voice Dashboard | داشبورد هوش مصنوعی |
+| `/ai/knowledge/` | Knowledge Panel | مدیریت بانک دانش |
+| `/admin/` | Django Admin | مدیریت Django |
 
 ### Navatel Webhooks
 
-| Method | Endpoint                    | Event              |
-| ------ | --------------------------- | ------------------ |
-| POST   | `/api/navatel/Voip/Call`    | دریافت رویداد تماس |
-| POST   | `/api/navatel/Voip/Answer`  | پاسخ به تماس       |
-| POST   | `/api/navatel/Voip/EndCall` | پایان تماس         |
+| Method | Endpoint | Event |
+|---|---|---|
+| POST | `/api/navatel/Voip/Call` | دریافت رویداد تماس |
+| POST | `/api/navatel/Voip/Answer` | پاسخ به تماس |
+| POST | `/api/navatel/Voip/EndCall` | پایان تماس |
 
 ### AI APIs
 
-| Method | Endpoint                   | Description / توضیحات               |
-| ------ | -------------------------- | ----------------------------------- |
-| POST   | `/api/ai-voice/chat/`      | گفتگوی هوشمند / AI Chat             |
-| POST   | `/api/ai-voice/tts/`       | تبدیل متن به گفتار / Text-to-Speech |
-| POST   | `/api/ai-voice/stt/`       | تبدیل گفتار به متن / Speech-to-Text |
-| API    | `/api/ai-voice/knowledge/` | مدیریت بانک دانش / Knowledge API    |
+| Method | Endpoint | Description / توضیحات |
+|---|---|---|
+| POST | `/api/ai-voice/chat/` | گفتگوی هوشمند / AI Chat |
+| POST | `/api/ai-voice/tts/` | تبدیل متن به گفتار / Text-to-Speech |
+| POST | `/api/ai-voice/stt/` | تبدیل گفتار به متن / Speech-to-Text |
+| API | `/api/ai-voice/knowledge/` | مدیریت بانک دانش / Knowledge API |
 
 ### WebSocket
 
@@ -525,4 +533,12 @@ Navatel Webhook Center
 
 ---
 
-\<p align="center">   \<strong>☎ Navatel Webhook Center\</strong>   \<br>   مرکز تست، مدیریت ارتباطات و اپراتور هوشمند نواتل   \<br>\<br>   \<i>Built with Python, Django, AI, and Real-Time Communication Technologies.\</i>   \<br>   \<i>توسعه‌یافته با پایتون، جنگو، هوش مصنوعی و فناوری‌های ارتباطی بلادرنگ.\</i> \</p>
+<p align="center">
+  <strong>☎ Navatel Webhook Center</strong>
+  <br>
+  مرکز تست، مدیریت ارتباطات و اپراتور هوشمند نواتل
+  <br><br>
+  <i>Built with Python, Django, AI, and Real-Time Communication Technologies.</i>
+  <br>
+  <i>توسعه‌یافته با پایتون، جنگو، هوش مصنوعی و فناوری‌های ارتباطی بلادرنگ.</i>
+</p>
