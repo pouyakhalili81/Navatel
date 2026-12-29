@@ -1,307 +1,297 @@
-# ☎ Navatel Webhook Center
+ <div align="center">
 
-### مرکز تست، مدیریت ارتباطات و اپراتور هوشمند نواتل
+# ☎ NAVATEL
+### WEBHOOK & AI TELEPHONY PLATFORM
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django">
-  <img src="https://img.shields.io/badge/DRF-3.16-red?style=for-the-badge" alt="DRF">
-  <img src="https://img.shields.io/badge/Channels-4.x-4B8BBE?style=for-the-badge" alt="Channels">
-  <img src="https://img.shields.io/badge/Ollama-Local_AI-black?style=for-the-badge" alt="Ollama">
-  <img src="https://img.shields.io/badge/AI-Persian-green?style=for-the-badge" alt="Persian AI">
-</p>
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=23&duration=2500&pause=800&color=00F5FF&center=true&vCenter=true&width=700&lines=INTELLIGENT+TELEPHONY+INFRASTRUCTURE;REAL-TIME+COMMUNICATION+SYSTEM;AI-POWERED+PERSIAN+VOICE+ASSISTANT;BUILT+WITH+DJANGO+%26+PYTHON" />
 
-<p align="center">
-  <b>A Django-based platform for Navatel telephony integration, real-time call monitoring, WebRTC softphone, and AI-powered Persian voice assistance.</b>
-  <br>
-  یک پلتفرم مبتنی بر Django برای یکپارچه‌سازی سرویس‌های تلفنی نواتل، مانیتورینگ لحظه‌ای تماس‌ها، تلفن تحت وب WebRTC و اپراتور هوشمند صوتی فارسی.
-</p>
+<br/>
 
----
+[![Python](https://img.shields.io/badge/Python-3.13-00F5FF?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Django](https://img.shields.io/badge/Django-5.2-8A2BE2?style=for-the-badge&logo=django&logoColor=white)](https://djangoproject.com)
+[![DRF](https://img.shields.io/badge/REST_API-3.16-FF00CC?style=for-the-badge)](https://www.django-rest-framework.org/)
+[![Channels](https://img.shields.io/badge/Channels-4.x-00F5FF?style=for-the-badge)](https://channels.readthedocs.io/)
+[![AI](https://img.shields.io/badge/LOCAL_AI-OLLAMA-8A2BE2?style=for-the-badge)](https://ollama.com)
 
-## 📑 Table of Contents | فهرست مطالب
+<br/>
 
-- [🇮🇷 معرفی پروژه](#-معرفی-پروژه)
-- [🇬🇧 About the Project](#-about-the-project)
-- [✨ امکانات و قابلیت‌ها](#-امکانات-و-قابلیت‌ها)
-- [🧠 معماری هوش مصنوعی](#-معماری-هوش-مصنوعی)
-- [🛠️ تکنولوژی‌ها](#️-تکنولوژی‌های-استفادهشده)
-- [📁 ساختار پروژه](#-ساختار-پروژه)
-- [🚀 نصب و راه‌اندازی](#-نصب-و-راهاندازی)
-- [🌐 API و مسیرها](#-مسیرها-و-apiها)
-- [🔐 ملاحظات امنیتی](#-ملاحظات-امنیتی)
-- [🗺️ وضعیت توسعه](#️-وضعیت-توسعه)
-- [🤝 مشارکت](#-مشارکت)
-- [👨‍💻 توسعه‌دهنده](#-توسعهدهنده)
+**A next-generation telephony integration platform combining real-time communication, intelligent voice processing, and AI-powered automation.**
 
----
+<br/>
 
-## 🇮🇷 معرفی پروژه
+[🇮🇷 فارسی](#-معرفی-پروژه) • [Features](#-core-features) • [Architecture](#-system-architecture) • [Installation](#-installation) • [API](#-api-endpoints)
 
-**Navatel Webhook Center** یک سامانه تحت وب برای تست، مدیریت و توسعه ارتباطات تلفنی مبتنی بر زیرساخت نواتل است.
+<br/>
 
-این پروژه با استفاده از Django و Django Channels توسعه داده شده و بستری برای دریافت رویدادهای تلفنی، نمایش اطلاعات تماس به‌صورت لحظه‌ای، مدیریت بانک دانش و توسعه قابلیت‌های اپراتور هوشمند صوتی فراهم می‌کند.
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:050816,50:101B38,100:30105C&height=3&section=header" width="100%"/>
 
-هدف اصلی پروژه ایجاد یک مرکز یکپارچه برای مدیریت ارتباطات تلفنی و فراهم کردن زیرساخت لازم برای توسعه سرویس‌های هوشمند مبتنی بر هوش مصنوعی است.
+</div>
 
-## 🇬🇧 About the Project
+# ⚡ PROJECT OVERVIEW
 
-**Navatel Webhook Center** is a web-based platform for testing, managing, and developing telephony integrations powered by Navatel infrastructure.
+**Navatel Webhook Center** is an intelligent telephony platform designed to connect telecommunication infrastructure with modern AI technologies.
 
-Built with Django and Django Channels, it provides webhook event handling, real-time call monitoring, knowledge base management, and AI voice assistant components.
+Built using Django, Django REST Framework, Django Channels, and local AI models, Navatel provides a unified environment for handling call events, monitoring communication, managing knowledge, and developing Persian-speaking voice assistants.
 
-The goal is to create a unified environment for telephony integration and the development of intelligent voice-based services.
+### 🇮🇷 معرفی پروژه
+
+نواتل یک پلتفرم یکپارچه برای مدیریت ارتباطات تلفنی، دریافت رویدادهای تماس، مانیتورینگ بلادرنگ و توسعه اپراتور هوشمند مبتنی بر هوش مصنوعی است.
+
+این سیستم با ترکیب زیرساخت Django، ارتباطات WebSocket و مدل‌های هوش مصنوعی محلی، بستری برای توسعه نسل جدید سرویس‌های ارتباطی فراهم می‌کند.
 
 ---
 
-## ✨ امکانات و قابلیت‌ها | Features
+# 🚀 CORE FEATURES
 
-### 🤖 AI Voice | اپراتور هوشمند صوتی
+<div align="center">
 
-- مدیریت و تنظیمات اپراتور هوشمند
-- اتصال به مدل‌های زبانی محلی از طریق Ollama
-- تولید پاسخ‌های فارسی با استفاده از بانک دانش
-- مدیریت تاریخچه مکالمات
-- تبدیل گفتار به متن (STT)
-- تبدیل متن به گفتار (TTS)
+| MODULE | CAPABILITY | STATUS |
+|:---:|:---|:---:|
+| ☎️ TELEPHONY | Navatel Webhook Integration | Active |
+| 📡 REAL-TIME | WebSocket Call Monitoring | Active |
+| 🖥️ SOFTPHONE | Browser-based Interface | Implemented |
+| 🧠 AI ENGINE | Local LLM Integration | Implemented |
+| 🇮🇷 PERSIAN AI | Persian Knowledge-based Responses | Implemented |
+| 🎙️ STT | Speech Recognition | Implemented |
+| 🔊 TTS | Speech Synthesis | Implemented |
+| 📚 KNOWLEDGE | Knowledge Base Management | Implemented |
 
-**English**
+</div>
 
-- AI voice assistant management.
-- Local LLM integration through Ollama.
-- Persian response generation using a knowledge base.
-- Conversation history management.
-- Speech-to-Text (STT).
-- Text-to-Speech (TTS).
+## 🧠 AI VOICE ENGINE
 
-### 📡 Webhook JSON Monitor | مانیتورینگ وب‌هوک
+A modular AI voice assistant built around local language models.
 
-- دریافت رویدادهای ارسالی از Navatel
-- نمایش مستقیم اطلاعات JSON دریافتی
-- بررسی ساختار داده‌های ارسالی
-- پشتیبانی از رویدادهای Call، Answer و EndCall
+- Ollama-powered language processing
+- Qwen 2.5 model integration
+- Persian conversational responses
+- Context-aware knowledge retrieval
+- Conversation history management
+- Speech-to-Text processing
+- Text-to-Speech generation
 
-**English**
+## 📡 REAL-TIME CALL MONITORING
 
-- Receive incoming Navatel webhook events.
-- Inspect incoming JSON payloads.
-- Monitor webhook data structures.
-- Support Call, Answer, and EndCall events.
+- Incoming Navatel webhook processing
+- JSON event inspection
+- Call / Answer / EndCall event handling
+- WebSocket event broadcasting
+- Real-time call popup notifications
 
-### 🔴 Live Call Popup | نمایش لحظه‌ای تماس
+## ☎️ WEBRTC SOFTPHONE
 
-- دریافت رویداد تماس از طریق WebSocket
-- نمایش اطلاعات تماس به‌صورت Popup
-- ارسال رویدادها به کاربران متصل
-- به‌روزرسانی لحظه‌ای رابط کاربری
+- Browser-based softphone interface
+- WebRTC calling environment
+- Telephony integration foundation
 
-**English**
+## 📚 INTELLIGENT KNOWLEDGE BASE
 
-- Real-time call event reception through WebSockets.
-- Popup-based call notifications.
-- Event broadcasting to connected clients.
-- Live interface updates.
-
-### 📚 Knowledge Base | مدیریت بانک دانش
-
-- ثبت اطلاعات و محتوای جدید
-- ویرایش و حذف اطلاعات
-- جستجو در محتوای ذخیره‌شده
-- استفاده از اطلاعات مرتبط در پاسخ‌های هوش مصنوعی
-
-**English**
-
-- Add new knowledge entries.
-- Edit and delete stored information.
-- Search the knowledge base.
-- Provide relevant context to the AI assistant.
-
-### ☎ WebRTC Softphone | تلفن تحت وب
-
-- رابط کاربری تلفن نرم‌افزاری تحت وب
-- فراهم کردن محیط تست تماس از مرورگر
-- توسعه قابلیت برقراری تماس از طریق WebRTC
-
-**English**
-
-- Browser-based softphone interface.
-- WebRTC calling test environment.
-- Foundation for browser-based telephony.
+- Create and manage knowledge entries
+- Search stored information
+- Edit and delete knowledge
+- Retrieve relevant context for AI responses
 
 ---
 
-## 🧠 معماری هوش مصنوعی | AI Architecture
+# 🏗️ SYSTEM ARCHITECTURE
 
-اجزای پردازش صوت و هوش مصنوعی پروژه برای ایجاد یک چرخه مکالمه صوتی طراحی شده‌اند.
+<div align="center">
 
-The speech processing and AI components are designed around a voice conversation pipeline.
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00F5FF,100:8A2BE2&height=2" width="100%"/>
 
-```text
-          Incoming Audio
-                |
-                v
-        Speech-to-Text
-        Faster-Whisper
-                |
-                v
-       AI Voice Assistant
-                |
-         +------+------+
-         |             |
-         v             v
-    Knowledge Base  Conversation
-         |            History
-         +------+------+
-                |
-                v
-           Ollama LLM
-            Qwen 2.5
-                |
-                v
-        Persian Response
-                |
-                v
-         Text-to-Speech
-         Piper / Persian
-                |
-                v
-            WAV Output
+</div>
+
+```mermaid
+flowchart TD
+
+    A["☎ NAVATEL TELEPHONY"] --> B["WEBHOOK ENGINE"]
+
+    B --> C["DJANGO BACKEND"]
+
+    C --> D["CALL EVENT PROCESSOR"]
+
+    D --> E["WEBSOCKET LAYER"]
+
+    E --> F["LIVE CALL DASHBOARD"]
+
+    C --> G["AI VOICE ENGINE"]
+
+    G --> H["SPEECH TO TEXT"]
+
+    H --> I["KNOWLEDGE RETRIEVAL"]
+
+    I --> J["OLLAMA / QWEN 2.5"]
+
+    J --> K["PERSIAN AI RESPONSE"]
+
+    K --> L["TEXT TO SPEECH"]
+
+    L --> M["VOICE OUTPUT"]
 ```
 
-### مدل‌های هوش مصنوعی | AI Models
+## 🎙️ AI PROCESSING PIPELINE
 
-| Model | Description |
-|---|---|
-| `qwen2.5:3b` | مدل پیش‌فرض / Default LLM |
-| `qwen2.5:7b` | مدل جایگزین / Alternative LLM |
-| `small` | مدل تشخیص گفتار / Whisper STT Model |
+```text
+       INCOMING AUDIO
+             |
+             ▼
+       FASTER-WHISPER
+          (STT)
+             |
+             ▼
+       AI VOICE ENGINE
+             |
+       ┌─────┴─────┐
+       ▼           ▼
+   KNOWLEDGE    CONVERSATION
+     BASE         HISTORY
+       └─────┬─────┘
+             ▼
+        OLLAMA LLM
+         QWEN 2.5
+             |
+             ▼
+      PERSIAN RESPONSE
+             |
+             ▼
+        PIPER TTS
+             |
+             ▼
+        WAV OUTPUT
+```
 
-مدل‌های زبانی از طریق Ollama اجرا می‌شوند و پردازش گفتار با Faster-Whisper انجام می‌شود.
-
-Language models run locally through Ollama, while speech recognition is powered by Faster-Whisper.
-
-> **توجه:** اجزای STT، AI و TTS پیاده‌سازی شده‌اند؛ اما اتصال کامل و خودکار این چرخه به صدای زنده تماس SIP نیازمند تکمیل و تست یکپارچه‌سازی است.
-
-> **Note:** STT, AI, and TTS components are implemented, but the complete integration of this pipeline with live SIP call audio still requires further development and validation.
-
----
-
-## 🛠️ تکنولوژی‌های استفاده‌شده | Tech Stack
-
-| Technology | Purpose | کاربرد |
-|---|---|---|
-| Python 3.13 | Backend Runtime | زبان برنامه‌نویسی |
-| Django 5.2 | Web Framework | فریم‌ورک اصلی |
-| Django REST Framework | REST APIs | توسعه API |
-| Django Channels | Real-time Communication | ارتباط لحظه‌ای |
-| Daphne | ASGI Server | سرور ASGI |
-| SQLite | Database | پایگاه داده |
-| Ollama | Local AI Runtime | اجرای هوش مصنوعی محلی |
-| Qwen 2.5 | Language Model | مدل زبانی |
-| Faster-Whisper | Speech Recognition | تشخیص گفتار |
-| Piper TTS | Speech Synthesis | تولید گفتار |
-| Persian Speech | Persian TTS Integration | یکپارچه‌سازی گفتار فارسی |
-| ONNX Runtime | Model Inference | اجرای مدل‌ها |
-| Cryptography | Encryption | رمزنگاری |
+> **Integration Note:** STT, AI, and TTS components are implemented. Full automated integration with live SIP call audio remains under development.
 
 ---
 
-## 📁 ساختار پروژه | Project Structure
+# 🛠️ TECHNOLOGY STACK
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=python,django,sqlite,git,github,vscode&theme=dark" />
+
+<br/><br/>
+
+| TECHNOLOGY | PURPOSE |
+|:---|:---|
+| Python 3.13 | Core Runtime |
+| Django 5.2 | Backend Framework |
+| Django REST Framework | REST API |
+| Django Channels | Real-time Communication |
+| Daphne | ASGI Server |
+| SQLite | Database |
+| Ollama | Local AI Runtime |
+| Qwen 2.5 | Language Model |
+| Faster-Whisper | Speech Recognition |
+| Piper TTS | Speech Synthesis |
+| ONNX Runtime | Model Inference |
+| Cryptography | Encryption |
+
+</div>
+
+---
+
+# 📂 PROJECT STRUCTURE
 
 ```text
 Navatel/
 │
+├── Navatel/
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
 ├── ai_voice/
-│   ├── templates/
-│   │   └── ai_voice/
 │   ├── ai_service.py
-│   ├── api_urls.py
-│   ├── api_views.py
-│   ├── knowledge.py
-│   ├── knowledge_panel_views.py
-│   ├── knowledge_urls.py
-│   ├── knowledge_views.py
-│   ├── models.py
 │   ├── ollama_client.py
+│   ├── knowledge.py
+│   ├── knowledge_views.py
+│   ├── knowledge_panel_views.py
+│   ├── stt_service.py
+│   ├── tts_service.py
 │   ├── security.py
 │   ├── serializers.py
 │   ├── services.py
-│   ├── stt_service.py
-│   ├── stt_views.py
-│   ├── tts_service.py
-│   ├── tts_views.py
-│   ├── views.py
-│   └── web_urls.py
+│   └── templates/
 │
 ├── calls/
-│   ├── templates/
-│   │   └── calls/
 │   ├── authentication.py
 │   ├── consumers.py
-│   ├── models.py
 │   ├── routing.py
-│   ├── urls.py
-│   └── views.py
-│
-├── Navatel/
-│   ├── asgi.py
-│   ├── settings.py
-│   ├── urls.py
-│   ├── wsgi.py
-│   └── requirements.txt
+│   ├── models.py
+│   ├── views.py
+│   └── templates/
 │
 ├── ai_knowledge.json
 ├── manage.py
 └── requirements.txt
 ```
 
-### توضیح پوشه‌ها | Directory Overview
+---
 
-- `ai_voice/` — مدیریت اپراتور هوشمند، AI، بانک دانش، STT و TTS.
-- `calls/` — مدیریت وب‌هوک‌ها، رویدادهای تماس و ارتباط WebSocket.
-- `Navatel/` — تنظیمات اصلی Django و پیکربندی ASGI.
-- `ai_knowledge.json` — فایل اطلاعات بانک دانش.
+# 🌐 API ENDPOINTS
 
-**English**
+### ☎️ TELEPHONY WEBHOOKS
 
-- `ai_voice/` — AI assistant, knowledge base, STT, and TTS.
-- `calls/` — Webhook handling, call events, and WebSocket communication.
-- `Navatel/` — Django project configuration and ASGI setup.
-- `ai_knowledge.json` — Knowledge base data file.
+| METHOD | ENDPOINT |
+|:---:|:---|
+| POST | `/api/navatel/Voip/Call` |
+| POST | `/api/navatel/Voip/Answer` |
+| POST | `/api/navatel/Voip/EndCall` |
+
+### 🤖 AI VOICE API
+
+| METHOD | ENDPOINT |
+|:---:|:---|
+| POST | `/api/ai-voice/chat/` |
+| POST | `/api/ai-voice/tts/` |
+| POST | `/api/ai-voice/stt/` |
+| API | `/api/ai-voice/knowledge/` |
+
+### 🖥️ WEB INTERFACES
+
+| ROUTE | MODULE |
+|:---|:---|
+| `/` | Main Dashboard |
+| `/json/` | JSON Monitor |
+| `/popup/` | Live Call Popup |
+| `/softphone/` | WebRTC Softphone |
+| `/ai/` | AI Voice Dashboard |
+| `/ai/knowledge/` | Knowledge Panel |
+| `/admin/` | Admin Panel |
+
+### 🔌 WEBSOCKET
+
+```text
+ws://127.0.0.1:8000/ws/calls/
+```
 
 ---
 
-## 🚀 نصب و راه‌اندازی | Installation
+# ⚙️ INSTALLATION
 
-### پیش‌نیازها | Prerequisites
-
-- Python 3.13
-- Git
-- Ollama
-- مدل زبانی Qwen 2.5
-- منابع سخت‌افزاری متناسب با مدل‌های AI
-
-### 1. دریافت پروژه | Clone Repository
+### 01 — Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git clone https://github.com/pouyakhalili81/Navatel.git
 
-cd YOUR_REPOSITORY
+cd Navatel
 ```
 
-### 2. ساخت محیط مجازی | Create Virtual Environment
+### 02 — Create Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-فعال‌سازی در ویندوز:
+Windows:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. نصب وابستگی‌ها | Install Dependencies
+### 03 — Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
@@ -309,67 +299,39 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. نصب مدل هوش مصنوعی | Install AI Model
+### 04 — Setup Local AI
 
-ابتدا Ollama را نصب و اجرا کنید.
-
-Install and run Ollama first.
+Install Ollama, then:
 
 ```bash
 ollama pull qwen2.5:3b
 ```
 
-مدل جایگزین:
-
-Alternative model:
+Optional alternative:
 
 ```bash
 ollama pull qwen2.5:7b
 ```
 
-بررسی مدل‌های نصب‌شده:
-
-List installed models:
-
-```bash
-ollama list
-```
-
-### 5. تنظیم متغیرهای محیطی | Environment Configuration
-
-قبل از اجرای پروژه، تنظیمات محرمانه را از فایل تنظیمات جدا کرده و از متغیرهای محیطی استفاده کنید.
-
-Configure secret values using environment variables instead of committing credentials to the repository.
-
-موارد موردنیاز:
-
-- Django Secret Key
-- Navatel API Key
-- Fernet Encryption Key
-- Ollama Base URL
-- Ollama Model
-
-### 6. اجرای Migration
+### 05 — Database Migration
 
 ```bash
 python manage.py migrate
 ```
 
-### 7. ساخت کاربر مدیر | Create Superuser
+### 06 — Create Admin Account
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 8. اجرای پروژه | Run Development Server
+### 07 — Launch Application
 
 ```bash
 python manage.py runserver
 ```
 
-برای اجرای ASGI و تست WebSocket:
-
-For ASGI and WebSocket testing:
+For ASGI / WebSocket testing:
 
 ```bash
 daphne -b 127.0.0.1 -p 8000 Navatel.asgi:application
@@ -377,168 +339,68 @@ daphne -b 127.0.0.1 -p 8000 Navatel.asgi:application
 
 ---
 
-## 🌐 مسیرها و APIها | Endpoints
+# 🔐 SECURITY & RELIABILITY
 
-### صفحات وب | Web Interfaces
+Security considerations before production deployment:
 
-| URL | Description | توضیحات |
-|---|---|---|
-| `/` | Main Dashboard | داشبورد اصلی |
-| `/json/` | JSON Monitor | مانیتورینگ JSON |
-| `/popup/` | Call Popup | نمایش Popup تماس |
-| `/softphone/` | WebRTC Softphone | تلفن تحت وب |
-| `/ai/` | AI Voice Dashboard | داشبورد هوش مصنوعی |
-| `/ai/knowledge/` | Knowledge Panel | مدیریت بانک دانش |
-| `/admin/` | Django Admin | مدیریت Django |
-
-### Navatel Webhooks
-
-| Method | Endpoint | Event |
-|---|---|---|
-| POST | `/api/navatel/Voip/Call` | دریافت رویداد تماس |
-| POST | `/api/navatel/Voip/Answer` | پاسخ به تماس |
-| POST | `/api/navatel/Voip/EndCall` | پایان تماس |
-
-### AI APIs
-
-| Method | Endpoint | Description / توضیحات |
-|---|---|---|
-| POST | `/api/ai-voice/chat/` | گفتگوی هوشمند / AI Chat |
-| POST | `/api/ai-voice/tts/` | تبدیل متن به گفتار / Text-to-Speech |
-| POST | `/api/ai-voice/stt/` | تبدیل گفتار به متن / Speech-to-Text |
-| API | `/api/ai-voice/knowledge/` | مدیریت بانک دانش / Knowledge API |
-
-### WebSocket
-
-```text
-ws://127.0.0.1:8000/ws/calls/
-```
-
-ارتباط WebSocket برای ارسال رویدادهای تماس به کلاینت‌های متصل استفاده می‌شود.
-
-WebSocket is used to broadcast call events to connected clients in real time.
+- Environment-based secret management
+- Production DEBUG configuration
+- Secure webhook validation
+- API authentication and authorization
+- WebSocket access protection
+- Encryption key protection
+- Production-ready Channels backend
+- Protection of private call records
 
 ---
 
-## 🔌 نمونه درخواست API | API Example
+# 🗺️ DEVELOPMENT ROADMAP
 
-### AI Chat
-
-```http
-POST /api/ai-voice/chat/
-Content-Type: application/json
-```
-
-```json
-{
-  "call_id": "test-call-001",
-  "message": "سلام، چه خدماتی ارائه می‌دهید؟"
-}
-```
-
-این API شناسه مکالمه و متن پیام را دریافت می‌کند، تاریخچه مکالمه را مدیریت می‌کند، بانک دانش را جستجو می‌کند و پاسخ تولیدشده توسط هوش مصنوعی را برمی‌گرداند.
-
-This API accepts a conversation ID and message, manages conversation history, searches the knowledge base, and returns an AI-generated response.
-
----
-
-## 🔐 ملاحظات امنیتی | Security Considerations
-
-قبل از انتشار عمومی یا استفاده در محیط عملیاتی، موارد زیر باید بررسی و پیاده‌سازی شوند:
-
-- انتقال کلیدهای محرمانه به Environment Variables.
-- غیرفعال‌سازی `DEBUG` در محیط Production.
-- محدودسازی `ALLOWED_HOSTS`.
-- فعال‌سازی احراز هویت برای APIهای حساس.
-- اعتبارسنجی درخواست‌های Webhook.
-- محافظت از ارتباطات WebSocket.
-- نگهداری امن کلیدهای رمزنگاری.
-- استفاده از Backend مناسب برای Channels مانند Redis در محیط چندپردازه.
-- جلوگیری از انتشار دیتابیس، اطلاعات تماس و داده‌های خصوصی.
-
-**English**
-
-Before public deployment or production use:
-
-- Move secrets to environment variables.
-- Disable Django DEBUG mode.
-- Configure allowed hosts.
-- Add authentication to sensitive APIs.
-- Validate incoming webhook requests.
-- Secure WebSocket connections.
-- Protect encryption keys.
-- Use a production-ready Channels backend such as Redis when needed.
-- Never expose databases or private call records.
-
----
-
-## 🗺️ وضعیت توسعه | Development Status
-
-این پروژه در حال توسعه است و بخش‌های اصلی آن شامل موارد زیر هستند:
-
-- [x] ساختار اصلی Django
-- [x] دریافت رویدادهای Webhook نواتل
-- [x] نمایش اطلاعات JSON
-- [x] ارتباط WebSocket و ارسال رویدادها
-- [x] API گفتگوی هوشمند
-- [x] اتصال به Ollama
-- [x] مدیریت بانک دانش
-- [x] پیاده‌سازی اجزای Speech-to-Text
-- [x] پیاده‌سازی اجزای Text-to-Speech
-- [x] رابط کاربری Softphone
-- [ ] تکمیل اتصال چرخه صوتی AI به تماس زنده SIP
-- [ ] تکمیل و ارزیابی امنیت Production
-- [ ] تست یکپارچه End-to-End
-
-**English**
-
-The project is under active development.
-
-- [x] Django project foundation
-- [x] Navatel webhook reception
-- [x] JSON monitoring
-- [x] WebSocket event broadcasting
-- [x] AI chat API
+- [x] Django backend foundation
+- [x] Navatel webhook integration
+- [x] JSON event monitoring
+- [x] Real-time WebSocket communication
+- [x] Call event broadcasting
+- [x] AI Chat API
 - [x] Ollama integration
-- [x] Knowledge base management
+- [x] Knowledge Base management
 - [x] Speech-to-Text components
 - [x] Text-to-Speech components
 - [x] Softphone interface
-- [ ] Complete live SIP audio and AI integration
+- [ ] Full live SIP audio / AI integration
 - [ ] Production security hardening
-- [ ] End-to-end integration testing
+- [ ] End-to-End integration testing
 
 ---
 
-## 🤝 مشارکت | Contributing
+# 👨‍💻 DEVELOPER
 
-از پیشنهادها، گزارش باگ‌ها و مشارکت در توسعه پروژه استقبال می‌شود.
+<div align="center">
 
-Contributions, feature suggestions, and bug reports are welcome.
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:080B1B,50:172554,100:4C1D95&height=130&section=header&text=POUYA%20KHALILI&fontSize=35&fontColor=00F5FF&animation=fadeIn&fontAlignY=55" width="100%"/>
 
-برای مشارکت:
+### SOFTWARE DEVELOPER · BACKEND ENGINEER · PRODUCT BUILDER
 
-1. پروژه را Fork کنید.
-2. یک Branch جدید بسازید.
-3. تغییرات خود را اعمال کنید.
-4. یک Pull Request ارسال کنید.
+<a href="https://github.com/pouyakhalili81">
+<img src="https://img.shields.io/badge/GitHub-pouyakhalili81-00F5FF?style=for-the-badge&logo=github&logoColor=white"/>
+</a>
 
----
+<br/><br/>
 
-## 👨‍💻 توسعه‌دهنده | Developer
+**Building intelligent systems. Connecting technologies. Creating experiences.**
 
-**Pouya Khalili**
-
-Navatel Webhook Center
+</div>
 
 ---
 
-<p align="center">
-  <strong>☎ Navatel Webhook Center</strong>
-  <br>
-  مرکز تست، مدیریت ارتباطات و اپراتور هوشمند نواتل
-  <br><br>
-  <i>Built with Python, Django, AI, and Real-Time Communication Technologies.</i>
-  <br>
-  <i>توسعه‌یافته با پایتون، جنگو، هوش مصنوعی و فناوری‌های ارتباطی بلادرنگ.</i>
-</p>
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F5FF,50:302B63,100:8A2BE2&height=120&section=footer" width="100%"/>
+
+### ☎ NAVATEL WEBHOOK CENTER
+
+**ENGINEERED WITH PYTHON · DJANGO · AI**
+
+<sub>Intelligent Communication Infrastructure — Built by Pouya Khalili</sub>
+
+</div>
