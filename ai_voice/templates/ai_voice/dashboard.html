@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Management</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            min-height: 100vh;
+            font-family: Tahoma, Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, #263b75, transparent 40%),
+                radial-gradient(circle at bottom right, #531f67, transparent 40%),
+                #080b16;
+            color: white;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 { margin: 0; font-size: 28px; }
+        .subtitle { color: #9da7c5; margin-top: 10px; }
+
+        a { color: #aab8ff; text-decoration: none; }
+
+        .back {
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: rgba(255,255,255,.08);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .panel {
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        label {
+            display: block;
+            color: #c4cbe0;
+            font-size: 13px;
+            margin: 15px 0 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: #151c32;
+            color: white;
+            font-family: inherit;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover { opacity: .9; }
+
+        .full { grid-column: 1 / -1; }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            font-size: 13px;
+        }
+
+        th { color: #aab8ff; }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.1);
+            font-size: 12px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            background: rgba(102,126,234,.18);
+        }
+
+        .empty {
+            color: #9da7c5;
+            padding: 15px 0;
+        }
+
+        @media(max-width: 600px) {
+            body { padding: 18px; }
+            .topbar { align-items: flex-start; flex-direction: column; }
+            h1 { font-size: 23px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="topbar">
+        <div>
+            <h1>🤖 مدیریت AI Voice</h1>
+            <div class="subtitle">
+                تنظیمات اپراتور هوشمند و حساب‌های تلفنی
+            </div>
+        </div>
+
+        <a class="back" href="/">بازگشت به صفحه اصلی ←</a>
+    </div>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="grid">
+
+        <!-- ثبت حساب SIP -->
+        <section class="panel">
+            <h2>📞 افزودن حساب SIP</h2>
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_sip">
+
+                <label>نام حساب</label>
+                <input name="name" required placeholder="مثلاً خط اصلی شرکت">
+
+                <label>آدرس سرور SIP</label>
+                <input name="server" required placeholder="voice.example.com">
+
+                <label>پورت</label>
+                <input name="port" type="number" value="5060" required>
+
+                <label>Username</label>
+                <input name="username" required>
+
+                <label>Auth Username</label>
+                <input name="auth_username">
+
+                <label>رمز عبور SIP</label>
+                <input name="password" type="password" required>
+
+                <label>Transport</label>
+                <select name="transport">
+                    <option value="udp">UDP</option>
+                    <option value="tcp">TCP</option>
+                    <option value="tls">TLS</option>
+                </select>
+
+                <button type="submit">ذخیره حساب SIP</button>
+            </form>
+        </section>
+
+        <!-- ساخت اپراتور -->
+        <section class="panel">
+            <h2>🧠 ساخت اپراتور هوشمند</h2>
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_agent">
+
+                <label>نام اپراتور</label>
+                <input name="name" required placeholder="مثلاً اپراتور فروش">
+
+                <label>توضیحات</label>
+                <input name="description" placeholder="پاسخگویی به تماس‌های ورودی">
+
+                <label>پیام شروع مکالمه</label>
+                <textarea name="greeting" required>سلام، وقت بخیر. چطور می‌توانم راهنمایی‌تان کنم؟</textarea>
+
+                <label>دستورالعمل اپراتور (System Prompt)</label>
+                <textarea name="system_prompt" required>شما یک اپراتور تلفنی حرفه‌ای هستید. فقط به زبان فارسی پاسخ دهید. پاسخ‌ها کوتاه، مودبانه و قابل فهم باشند.</textarea>
+
+                <label>مدل هوش مصنوعی</label>
+                <input name="llm_model" value="gpt-4.1-mini">
+
+                <label>صدای اپراتور</label>
+                <input name="tts_voice" value="marin">
+
+                <button type="submit">ساخت اپراتور</button>
+            </form>
+        </section>
+
+        <!-- اتصال SIP به Agent -->
+        <section class="panel">
+            <h2>🔗 اتصال خط به اپراتور</h2>
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_binding">
+
+                <label>انتخاب حساب SIP</label>
+                <select name="sip_account" required>
+                    <option value="">انتخاب حساب</option>
+                    {% for account in sip_accounts %}
+                        <option value="{{ account.id }}">
+                            {{ account.name }} - {{ account.server }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label>انتخاب اپراتور</label>
+                <select name="agent" required>
+                    <option value="">انتخاب اپراتور</option>
+                    {% for agent in agents %}
+                        <option value="{{ agent.id }}">
+                            {{ agent.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <label>حداکثر تماس همزمان</label>
+                <input name="max_concurrent_calls" type="number" value="5" min="1" required>
+
+                <button type="submit">اتصال حساب و اپراتور</button>
+            </form>
+        </section>
+
+        <!-- حساب های SIP -->
+        <section class="panel full">
+            <h2>📋 حساب‌های SIP ثبت‌شده</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>نام</th>
+                        <th>سرور</th>
+                        <th>Username</th>
+                        <th>Transport</th>
+                        <th>وضعیت ثبت‌نام</th>
+                        <th>فعال</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for account in sip_accounts %}
+                    <tr>
+                        <td>{{ account.name }}</td>
+                        <td>{{ account.server }}:{{ account.port }}</td>
+                        <td>{{ account.username }}</td>
+                        <td>{{ account.transport|upper }}</td>
+                        <td><span class="status">{{ account.get_registration_status_display }}</span></td>
+                        <td>{{ account.enabled|yesno:"بله،خیر" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty">هنوز حساب SIP ثبت نشده است.</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- اپراتورها -->
+        <section class="panel full">
+            <h2>🧠 اپراتورهای ساخته‌شده</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>نام اپراتور</th>
+                        <th>مدل</th>
+                        <th>زبان</th>
+                        <th>وضعیت</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for agent in agents %}
+                    <tr>
+                        <td>{{ agent.name }}</td>
+                        <td>{{ agent.llm_model }}</td>
+                        <td>{{ agent.language }}</td>
+                        <td>{{ agent.enabled|yesno:"فعال،غیرفعال" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty">هنوز اپراتوری ساخته نشده است.</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- تماس های اخیر -->
+        <section class="panel full">
+            <h2>📞 آخرین تماس‌های AI</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>شماره تماس‌گیرنده</th>
+                        <th>اپراتور</th>
+                        <th>وضعیت</th>
+                        <th>زمان شروع</th>
+                        <th>مدت تماس</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for call in recent_calls %}
+                    <tr>
+                        <td>{{ call.caller_number }}</td>
+                        <td>{{ call.agent.name|default:"-" }}</td>
+                        <td>{{ call.get_status_display }}</td>
+                        <td>{{ call.started_at|date:"Y/m/d H:i" }}</td>
+                        <td>{{ call.duration_seconds|default:0 }} ثانیه</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty">هنوز تماسی ثبت نشده است.</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+</div>
+</body>
+</html>

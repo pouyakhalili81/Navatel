@@ -1,0 +1,2519 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Navatel Popup Monitor</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Tahoma,
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    #263b75,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    #4b205e,
+                    transparent 35%
+                ),
+                #080b16;
+
+            color: white;
+
+            padding: 30px;
+        }
+
+
+        .topbar {
+
+            max-width: 1200px;
+
+            margin:
+                0 auto 30px;
+
+            padding:
+                22px 25px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.07
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            backdrop-filter:
+                blur(20px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .title-icon {
+
+            width: 50px;
+            height: 50px;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f7971e,
+                    #ffd200
+                );
+        }
+
+
+        h1 {
+
+            margin: 0;
+
+            font-size: 22px;
+        }
+
+
+        .connection {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #9da7c5;
+
+            font-size: 14px;
+        }
+
+
+        .dot {
+
+            width: 10px;
+            height: 10px;
+
+            border-radius: 50%;
+
+            background: #ff4757;
+
+            box-shadow:
+                0 0 15px
+                #ff4757;
+        }
+
+
+        .dot.connected {
+
+            background: #2ed573;
+
+            box-shadow:
+                0 0 15px
+                #2ed573;
+        }
+
+
+        .content {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            text-align: center;
+
+            padding-top: 100px;
+        }
+
+
+        .big-icon {
+
+            width: 100px;
+            height: 100px;
+
+            margin:
+                0 auto 25px;
+
+            border-radius: 30px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 45px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.06
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+        }
+
+
+        .content h2 {
+
+            font-size: 30px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .content p {
+
+            color: #8992ad;
+
+            font-size: 15px;
+        }
+
+
+        .events {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            width: 350px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+            z-index: 10;
+        }
+
+
+        .toast {
+
+            padding: 16px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(
+                    15,
+                    18,
+                    32,
+                    0.94
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            box-shadow:
+                0 20px 50px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.45
+                );
+
+            animation:
+                slideIn
+                0.35s ease;
+
+            text-align: right;
+        }
+
+
+        .toast-title {
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+
+        .toast-info {
+
+            color: #929bb5;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+
+        .modal-container {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.70
+                );
+
+            backdrop-filter:
+                blur(8px);
+
+            z-index: 100;
+        }
+
+
+        .modal {
+
+            width: 95%;
+
+            max-width: 900px;
+
+            max-height: 90vh;
+
+            border-radius: 30px;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #171c31,
+                    #0d1020
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            box-shadow:
+                0 35px 100px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.65
+                );
+
+            animation:
+                popupIn
+                0.35s ease;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .modal-header {
+
+            padding: 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+        }
+
+
+        .event-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+
+        .event-icon {
+
+            width: 55px;
+            height: 55px;
+
+            border-radius: 17px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 27px;
+        }
+
+
+        .event-icon.ringing {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff9f43,
+                    #ff6b6b
+                );
+        }
+
+
+        .event-icon.answer {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00b894,
+                    #00cec9
+                );
+        }
+
+
+        .event-icon.endcall {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4757,
+                    #c44569
+                );
+        }
+
+
+        .event-icon.hangup {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4757,
+                    #c44569
+                );
+        }
+
+
+        .event-icon.answered {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00b894,
+                    #00cec9
+                );
+        }
+
+
+        .event-name {
+
+            font-size: 20px;
+
+            font-weight: bold;
+        }
+
+
+        .event-subtitle {
+
+            color: #8992ad;
+
+            font-size: 12px;
+
+            margin-top: 5px;
+        }
+
+
+        .close {
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            border: none;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.07
+                );
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 20px;
+        }
+
+
+        .close:hover {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.14
+                );
+        }
+
+
+        .modal-body {
+
+            padding: 25px;
+
+            overflow-y: auto;
+        }
+
+
+        .grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap: 12px;
+        }
+
+
+        .item {
+
+            padding: 16px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.045
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.06
+                );
+
+            min-width: 0;
+        }
+
+
+        .label {
+
+            color: #727b96;
+
+            font-size: 11px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .value {
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            word-break: break-word;
+
+            white-space: pre-wrap;
+        }
+
+
+        .full {
+
+            grid-column:
+                span 2;
+        }
+
+
+        .json-value {
+
+            font-family:
+                Consolas,
+                monospace;
+
+            font-size: 12px;
+
+            direction: ltr;
+
+            text-align: left;
+
+            background:
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.20
+                );
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            overflow-x: auto;
+        }
+
+
+        .event-answer {
+
+            color: #2ed573;
+        }
+
+
+        .event-end {
+
+            color: #ff6b6b;
+        }
+
+
+        .event-ringing {
+
+            color: #ff9f43;
+        }
+
+
+        .modal-footer {
+
+            padding:
+                20px 25px;
+
+            border-top:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            display: flex;
+
+            justify-content: flex-end;
+        }
+
+
+        .close-button {
+
+            border: none;
+
+            padding:
+                12px 25px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #667eea,
+                    #764ba2
+                );
+
+            color: white;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+
+        .history-panel {
+
+            position: fixed;
+
+            left: 25px;
+
+            top: 25px;
+
+            bottom: 25px;
+
+            width: 330px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(
+                    15,
+                    18,
+                    32,
+                    0.90
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            backdrop-filter:
+                blur(20px);
+
+            padding: 18px;
+
+            z-index: 20;
+
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .history-title {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+        }
+
+
+        .history-count {
+
+            color: #8992ad;
+
+            font-size: 11px;
+        }
+
+
+        .history-list {
+
+            overflow-y: auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+            padding-right: 3px;
+        }
+
+
+        .history-empty {
+
+            color: #727b96;
+
+            text-align: center;
+
+            padding: 30px 10px;
+
+            font-size: 13px;
+        }
+
+
+        .history-item {
+
+            padding: 14px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.045
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.06
+                );
+
+            cursor: pointer;
+
+            transition:
+                0.2s;
+        }
+
+
+        .history-item:hover {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        .history-event {
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .history-number {
+
+            color: #a7aec2;
+
+            font-size: 12px;
+
+            direction: ltr;
+
+            text-align: left;
+        }
+
+
+        .history-time {
+
+            color: #69728d;
+
+            font-size: 10px;
+
+            margin-top: 7px;
+        }
+
+
+        .history-button {
+
+            border: none;
+
+            margin-top: 12px;
+
+            padding: 8px 12px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.07
+                );
+
+            color: #b9c0d3;
+
+            cursor: pointer;
+
+            width: 100%;
+
+            font-size: 11px;
+        }
+
+
+        .history-button:hover {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+        }
+
+
+        @keyframes popupIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(0.85)
+                    translateY(20px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1)
+                    translateY(0);
+            }
+
+        }
+
+
+        @keyframes slideIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateX(40px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateX(0);
+            }
+
+        }
+
+
+        @media(max-width: 1000px) {
+
+            .history-panel {
+
+                position: relative;
+
+                left: auto;
+
+                top: auto;
+
+                bottom: auto;
+
+                width: 100%;
+
+                max-width: 1200px;
+
+                margin:
+                    30px auto 0;
+
+                height: 300px;
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            body {
+
+                padding: 15px;
+            }
+
+
+            .topbar {
+
+                padding: 18px;
+
+                flex-direction: column;
+
+                gap: 15px;
+
+                align-items: flex-start;
+            }
+
+
+            .events {
+
+                width:
+                    calc(
+                        100% - 30px
+                    );
+
+                right: 15px;
+
+                bottom: 15px;
+            }
+
+
+            .grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .full {
+
+                grid-column:
+                    span 1;
+            }
+
+
+            .modal {
+
+                width: 96%;
+
+                max-height: 94vh;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="topbar">
+
+        <div class="title">
+
+            <div class="title-icon">
+                🔔
+            </div>
+
+            <div>
+
+                <h1>
+                    Navatel Popup Monitor
+                </h1>
+
+            </div>
+
+        </div>
+
+
+        <div class="connection">
+
+            <div
+                id="connectionDot"
+                class="dot"
+            ></div>
+
+            <span id="connectionText">
+                Connecting...
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="content">
+
+        <div class="big-icon">
+            ☎
+        </div>
+
+        <h2>
+            منتظر تماس هستیم
+        </h2>
+
+        <p>
+            با دریافت Event از Navatel،
+            اطلاعات کامل تماس به صورت Popup نمایش داده می‌شود.
+        </p>
+
+    </div>
+
+
+
+    <div
+        id="events"
+        class="events"
+    ></div>
+
+
+
+    <div
+        id="historyPanel"
+        class="history-panel"
+    >
+
+        <div class="history-title">
+
+            <span>
+                تاریخچه تماس‌ها
+            </span>
+
+            <span
+                id="historyCount"
+                class="history-count"
+            >
+                0
+            </span>
+
+        </div>
+
+
+        <div
+            id="historyList"
+            class="history-list"
+        >
+
+            <div class="history-empty">
+                هنوز Event ای دریافت نشده است.
+            </div>
+
+        </div>
+
+
+        <button
+            class="history-button"
+            onclick="clearHistory()"
+        >
+            پاک کردن تاریخچه
+        </button>
+
+    </div>
+
+
+
+    <div
+        id="modalContainer"
+        class="modal-container"
+    >
+
+        <div class="modal">
+
+
+            <div class="modal-header">
+
+                <div class="event-title">
+
+                    <div
+                        id="eventIcon"
+                        class="event-icon ringing"
+                    >
+                        ☎
+                    </div>
+
+                    <div>
+
+                        <div
+                            id="eventName"
+                            class="event-name"
+                        >
+                            Incoming Call
+                        </div>
+
+                        <div
+                            id="eventSubtitle"
+                            class="event-subtitle"
+                        >
+                            Navatel Webhook
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="close"
+                    onclick="closeModal()"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div
+                id="modalBody"
+                class="modal-body"
+            >
+
+                <div
+                    id="dataGrid"
+                    class="grid"
+                ></div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    class="close-button"
+                    onclick="closeModal()"
+                >
+                    بستن
+                </button>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+
+        let socket;
+
+
+        let currentPopupData = null;
+
+
+        let historyData = [];
+
+
+        const HISTORY_KEY =
+            "navatel_call_history";
+
+
+        function connectWebSocket() {
+
+
+            const protocol =
+                window.location.protocol === "https:"
+                ? "wss:"
+                : "ws:";
+
+
+            const socketURL =
+                protocol
+                + "//"
+                + window.location.host
+                + "/ws/calls/";
+
+
+            console.log(
+                "Connecting WebSocket:",
+                socketURL
+            );
+
+
+            socket =
+                new WebSocket(
+                    socketURL
+                );
+
+
+            socket.onopen =
+                function() {
+
+                    console.log(
+                        "WebSocket Connected"
+                    );
+
+
+                    document
+                        .getElementById(
+                            "connectionDot"
+                        )
+                        .classList
+                        .add("connected");
+
+
+                    document
+                        .getElementById(
+                            "connectionText"
+                        )
+                        .innerText =
+                        "WebSocket Connected";
+
+                };
+
+
+            socket.onclose =
+                function() {
+
+                    console.log(
+                        "WebSocket Disconnected"
+                    );
+
+
+                    document
+                        .getElementById(
+                            "connectionDot"
+                        )
+                        .classList
+                        .remove("connected");
+
+
+                    document
+                        .getElementById(
+                            "connectionText"
+                        )
+                        .innerText =
+                        "Disconnected";
+
+
+                    setTimeout(
+                        connectWebSocket,
+                        3000
+                    );
+
+                };
+
+
+            socket.onerror =
+                function(error) {
+
+                    console.error(
+                        "WebSocket Error:",
+                        error
+                    );
+
+
+                    document
+                        .getElementById(
+                            "connectionText"
+                        )
+                        .innerText =
+                        "Connection Error";
+
+                };
+
+
+            socket.onmessage =
+                function(event) {
+
+                    console.log(
+                        "WEBHOOK:",
+                        event.data
+                    );
+
+
+                    try {
+
+                        const message =
+                            JSON.parse(
+                                event.data
+                            );
+
+
+                        console.log(
+                            "PARSED JSON:",
+                            message
+                        );
+
+
+                        showCallPopup(
+                            message,
+                            false
+                        );
+
+                    }
+
+                    catch(error) {
+
+                        console.error(
+                            "Invalid WebSocket JSON:",
+                            error
+                        );
+
+                    }
+
+                };
+
+        }
+
+
+
+        function getData(message) {
+
+
+            if (
+                message
+                && message.data
+                && typeof message.data === "object"
+                && !Array.isArray(message.data)
+            ) {
+
+                return message.data;
+
+            }
+
+
+            if (
+                message
+                && typeof message === "object"
+                && !Array.isArray(message)
+            ) {
+
+                return message;
+
+            }
+
+
+            return {};
+
+        }
+
+
+
+        function getEventName(message, data) {
+
+
+            const event =
+                data.eventType
+                || message.eventType
+                || data.event
+                || message.event
+                || data.type
+                || message.type
+                || "unknown";
+
+
+            return String(
+                event
+            )
+                .toLowerCase();
+
+        }
+
+
+
+        function getEventTitle(event) {
+
+
+            if (
+                event === "answer"
+                || event === "answered"
+            ) {
+
+                return "تماس پاسخ داده شد";
+
+            }
+
+
+            if (
+                event === "endcall"
+                || event === "hangup"
+                || event === "ended"
+            ) {
+
+                return "تماس پایان یافت";
+
+            }
+
+
+            if (
+                event === "ringing"
+                || event === "ring"
+                || event === "incoming"
+            ) {
+
+                return "تماس ورودی";
+
+            }
+
+
+            return "Event جدید Navatel";
+
+        }
+
+
+
+        function getEventIcon(event) {
+
+
+            if (
+                event === "answer"
+                || event === "answered"
+            ) {
+
+                return "✓";
+
+            }
+
+
+            if (
+                event === "endcall"
+                || event === "hangup"
+                || event === "ended"
+            ) {
+
+                return "✕";
+
+            }
+
+
+            if (
+                event === "ringing"
+                || event === "ring"
+                || event === "incoming"
+            ) {
+
+                return "☎";
+
+            }
+
+
+            return "●";
+
+        }
+
+
+
+        function getEventClass(event) {
+
+
+            if (
+                event === "answer"
+                || event === "answered"
+            ) {
+
+                return "answer";
+
+            }
+
+
+            if (
+                event === "endcall"
+                || event === "hangup"
+                || event === "ended"
+            ) {
+
+                return "endcall";
+
+            }
+
+
+            return "ringing";
+
+        }
+
+
+
+        function setEventHeader(event) {
+
+
+            const icon =
+                document.getElementById(
+                    "eventIcon"
+                );
+
+
+            const name =
+                document.getElementById(
+                    "eventName"
+                );
+
+
+            const subtitle =
+                document.getElementById(
+                    "eventSubtitle"
+                );
+
+
+            const eventClass =
+                getEventClass(
+                    event
+                );
+
+
+            icon.className =
+                "event-icon "
+                + eventClass;
+
+
+            icon.innerText =
+                getEventIcon(
+                    event
+                );
+
+
+            name.innerText =
+                getEventTitle(
+                    event
+                );
+
+
+            subtitle.innerText =
+                "Event: "
+                + event;
+
+        }
+
+
+
+        function formatValue(value) {
+
+
+            if (
+                value === undefined
+                || value === null
+            ) {
+
+                return "-";
+
+            }
+
+
+            if (
+                typeof value === "object"
+            ) {
+
+                try {
+
+                    return JSON.stringify(
+                        value,
+                        null,
+                        2
+                    );
+
+                }
+
+                catch(error) {
+
+                    return String(
+                        value
+                    );
+
+                }
+
+            }
+
+
+            return String(
+                value
+            );
+
+        }
+
+
+
+        function getLabel(key) {
+
+
+            const labels = {
+
+                callID:
+                    "Call ID",
+
+                linkedId:
+                    "Linked ID",
+
+                source:
+                    "Source",
+
+                destination:
+                    "Destination",
+
+                eventTime:
+                    "Event Time",
+
+                callType:
+                    "Call Type",
+
+                eventType:
+                    "Event Type",
+
+                state:
+                    "State",
+
+                direction:
+                    "Direction",
+
+                buildSeconds:
+                    "Build Seconds",
+
+                duration:
+                    "Duration",
+
+                rec_file:
+                    "Recording",
+
+                recFile:
+                    "Recording",
+
+                endtime:
+                    "End Time",
+
+                endpoint:
+                    "Endpoint"
+
+            };
+
+
+            return (
+                labels[key]
+                || key
+            );
+
+        }
+
+
+
+        function addDataItem(
+            grid,
+            key,
+            value
+        ) {
+
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            const isObject =
+                value !== null
+                && typeof value === "object";
+
+
+            if (
+                isObject
+            ) {
+
+                item.className =
+                    "item full";
+
+            }
+
+            else {
+
+                item.className =
+                    "item";
+
+            }
+
+
+            const label =
+                document.createElement(
+                    "div"
+                );
+
+
+            label.className =
+                "label";
+
+
+            label.innerText =
+                getLabel(
+                    key
+                );
+
+
+            const valueElement =
+                document.createElement(
+                    "div"
+                );
+
+
+            valueElement.className =
+                "value";
+
+
+            if (
+                isObject
+            ) {
+
+                valueElement.className +=
+                    " json-value";
+
+            }
+
+
+            valueElement.innerText =
+                formatValue(
+                    value
+                );
+
+
+            item.appendChild(
+                label
+            );
+
+
+            item.appendChild(
+                valueElement
+            );
+
+
+            grid.appendChild(
+                item
+            );
+
+        }
+
+
+
+        function renderDynamicData(
+            message
+        ) {
+
+
+            const grid =
+                document.getElementById(
+                    "dataGrid"
+                );
+
+
+            grid.innerHTML =
+                "";
+
+
+            const data =
+                getData(
+                    message
+                );
+
+
+            const addedKeys =
+                new Set();
+
+
+            const keys =
+                Object.keys(
+                    data
+                );
+
+
+            keys.forEach(
+                function(key) {
+
+                    if (
+                        key === "data"
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    addedKeys.add(
+                        key
+                    );
+
+
+                    addDataItem(
+                        grid,
+                        key,
+                        data[key]
+                    );
+
+                }
+            );
+
+
+            if (
+                message
+                && typeof message === "object"
+                && !Array.isArray(message)
+            ) {
+
+                Object.keys(
+                    message
+                ).forEach(
+                    function(key) {
+
+                        if (
+                            key === "data"
+                            || addedKeys.has(key)
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        addDataItem(
+                            grid,
+                            key,
+                            message[key]
+                        );
+
+                    }
+                );
+
+            }
+
+
+            if (
+                grid.children.length === 0
+            ) {
+
+                addDataItem(
+                    grid,
+                    "message",
+                    message
+                );
+
+            }
+
+        }
+
+
+
+        function showCallPopup(
+            message,
+            fromHistory
+        ) {
+
+
+            const data =
+                getData(
+                    message
+                );
+
+
+            const event =
+                getEventName(
+                    message,
+                    data
+                );
+
+
+            console.log(
+                "NAVATEL EVENT:",
+                event
+            );
+
+
+            console.log(
+                "NAVATEL DATA:",
+                data
+            );
+
+
+            if (
+                !fromHistory
+            ) {
+
+                if (
+                    currentPopupData
+                ) {
+
+                    addToHistory(
+                        currentPopupData
+                    );
+
+                }
+
+
+                currentPopupData =
+                    message;
+
+            }
+
+
+            renderDynamicData(
+                message
+            );
+
+
+            setEventHeader(
+                event
+            );
+
+
+            document
+                .getElementById(
+                    "modalContainer"
+                )
+                .style.display =
+                "flex";
+
+
+            showToast(
+                event,
+                data
+            );
+
+        }
+
+
+
+        function addToHistory(
+            message
+        ) {
+
+
+            if (
+                !message
+            ) {
+
+                return;
+
+            }
+
+
+            historyData.unshift(
+                message
+            );
+
+
+            if (
+                historyData.length > 30
+            ) {
+
+                historyData =
+                    historyData.slice(
+                        0,
+                        30
+                    );
+
+            }
+
+
+            saveHistory();
+
+
+            renderHistory();
+
+        }
+
+
+
+        function saveHistory() {
+
+
+            try {
+
+                localStorage.setItem(
+                    HISTORY_KEY,
+                    JSON.stringify(
+                        historyData
+                    )
+                );
+
+            }
+
+            catch(error) {
+
+                console.error(
+                    "History save error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        function loadHistory() {
+
+
+            try {
+
+                const saved =
+                    localStorage.getItem(
+                        HISTORY_KEY
+                    );
+
+
+                if (
+                    saved
+                ) {
+
+                    const parsed =
+                        JSON.parse(
+                            saved
+                        );
+
+
+                    if (
+                        Array.isArray(
+                            parsed
+                        )
+                    ) {
+
+                        historyData =
+                            parsed;
+
+                    }
+
+                }
+
+            }
+
+            catch(error) {
+
+                console.error(
+                    "History load error:",
+                    error
+                );
+
+
+                historyData =
+                    [];
+
+            }
+
+
+            renderHistory();
+
+        }
+
+
+
+        function renderHistory() {
+
+
+            const list =
+                document.getElementById(
+                    "historyList"
+                );
+
+
+            const count =
+                document.getElementById(
+                    "historyCount"
+                );
+
+
+            list.innerHTML =
+                "";
+
+
+            count.innerText =
+                historyData.length;
+
+
+            if (
+                historyData.length === 0
+            ) {
+
+                list.innerHTML = `
+                    <div class="history-empty">
+                        هنوز Event ای دریافت نشده است.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            historyData.forEach(
+                function(message, index) {
+
+                    const data =
+                        getData(
+                            message
+                        );
+
+
+                    const event =
+                        getEventName(
+                            message,
+                            data
+                        );
+
+
+                    const item =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    item.className =
+                        "history-item";
+
+
+                    const title =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    title.className =
+                        "history-event";
+
+
+                    title.innerText =
+                        getEventTitle(
+                            event
+                        );
+
+
+                    const number =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    number.className =
+                        "history-number";
+
+
+                    number.innerText =
+                        (
+                            data.source
+                            || "-"
+                        )
+                        + " → "
+                        +
+                        (
+                            data.destination
+                            || "-"
+                        );
+
+
+                    const time =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    time.className =
+                        "history-time";
+
+
+                    time.innerText =
+                        (
+                            data.eventTime
+                            || data.time
+                            || event
+                            || "-"
+                        );
+
+
+                    item.appendChild(
+                        title
+                    );
+
+
+                    item.appendChild(
+                        number
+                    );
+
+
+                    item.appendChild(
+                        time
+                    );
+
+
+                    item.onclick =
+                        function() {
+
+                            showCallPopup(
+                                message,
+                                true
+                            );
+
+                        };
+
+
+                    list.appendChild(
+                        item
+                    );
+
+                }
+            );
+
+        }
+
+
+
+        function clearHistory() {
+
+
+            historyData =
+                [];
+
+
+            localStorage.removeItem(
+                HISTORY_KEY
+            );
+
+
+            renderHistory();
+
+        }
+
+
+
+        function showToast(
+            event,
+            data
+        ) {
+
+
+            const container =
+                document.getElementById(
+                    "events"
+                );
+
+
+            const toast =
+                document.createElement(
+                    "div"
+                );
+
+
+            const title =
+                getEventTitle(
+                    event
+                );
+
+
+            toast.className =
+                "toast";
+
+
+            const callID =
+                data.callID
+                || "-";
+
+
+            const source =
+                data.source
+                || "-";
+
+
+            const destination =
+                data.destination
+                || "-";
+
+
+            const eventTime =
+                data.eventTime
+                || "-";
+
+
+            toast.innerHTML = `
+
+                <div class="toast-title">
+
+                    ${escapeHtml(
+                        title
+                    )}
+
+                </div>
+
+
+                <div class="toast-info">
+
+                    Event:
+                    ${escapeHtml(
+                        event
+                    )}
+
+                    <br>
+
+                    Call ID:
+                    ${escapeHtml(
+                        callID
+                    )}
+
+                    <br>
+
+                    ${escapeHtml(
+                        source
+                    )}
+
+                    →
+
+                    ${escapeHtml(
+                        destination
+                    )}
+
+                    <br>
+
+                    ${escapeHtml(
+                        eventTime
+                    )}
+
+                </div>
+
+            `;
+
+
+            container.appendChild(
+                toast
+            );
+
+
+            setTimeout(
+                function() {
+
+                    toast.remove();
+
+                },
+                5000
+            );
+
+        }
+
+
+
+        function closeModal() {
+
+
+            document
+                .getElementById(
+                    "modalContainer"
+                )
+                .style.display =
+                "none";
+
+        }
+
+
+
+        document
+            .getElementById(
+                "modalContainer"
+            )
+            .addEventListener(
+                "click",
+                function(event) {
+
+                    if (
+                        event.target === this
+                    ) {
+
+                        closeModal();
+
+                    }
+
+                }
+            );
+
+
+
+        function escapeHtml(
+            text
+        ) {
+
+
+            return String(
+                text
+            )
+
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+
+        loadHistory();
+
+
+        connectWebSocket();
+
+
+    </script>
+
+
+</body>
+
+</html>
+```
